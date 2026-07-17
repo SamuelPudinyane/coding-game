@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071c26" />
+  <meta name="description" content="A visual block-programming puzzle game for learning coding logic." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>CodeQuest — Light Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CodeQuest home">
+        <span class="brand-mark">CQ</span>
+        <span><strong>CodeQuest</strong><small>LIGHT RUNNER</small></span>
+      </a>
+      <button type="button" class="mission-pill" id="level-menu-btn" aria-haspopup="dialog" aria-controls="level-modal" onclick="document.getElementById('level-modal').hidden=false"><span id="mission-number">MISSION 01</span><strong id="mission-name">First Steps</strong><b>⌄</b></button>
+      <div class="player-stats">
+        <button type="button" class="share-progress" id="share-progress" hidden>Share score</button>
+        <span class="streak" id="player-streak" title="Learning streak">⚡ — day streak</span>
+        <span class="xp" id="player-points">— PTS</span>
+        <button class="avatar" id="player-avatar" aria-label="Player profile">—</button>
+        <button type="button" class="logout-btn" id="logout-btn" hidden>Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="mission-bar" aria-labelledby="mission-title">
+        <div>
+          <p class="eyebrow" id="mission-concept">SEQUENCE · BEGINNER</p>
+          <h1 id="mission-title">Take your first steps.</h1>
+          <p id="mission-description">Program Pip to reach the portal.</p>
+        </div>
+        <div class="objectives" aria-label="Mission objectives">
+          <div><span id="light-count">0/0</span><small>BEACONS</small></div>
+          <div><span id="block-count">0/6</span><small>BLOCKS</small></div>
+          <div><span id="attempt-count">0</span><small>ATTEMPTS</small></div>
+        </div>
+      </section>
+
+      <section class="play-layout">
+        <aside class="toolbox panel" aria-labelledby="toolbox-title">
+          <div class="panel-heading"><div><p class="eyebrow">01 · CHOOSE</p><h2 id="toolbox-title">Block kit</h2></div><button class="icon-btn" id="info-btn" aria-label="Block help">?</button></div>
+          <div class="category-tabs" role="tablist">
+            <button class="tab active" data-category="all">All</button>
+            <button class="tab" data-category="move">Move</button>
+            <button class="tab" data-category="action">Action</button>
+            <button class="tab" data-category="control">Control</button>
+          </div>
+          <p class="microcopy">Drag blocks into your program or click to add.</p>
+          <div id="block-library" class="block-library"></div>
+          <div class="learning-card"><span id="lesson-icon">01</span><div><small>NEW CONCEPT</small><strong id="lesson-name">Sequence</strong><p id="lesson-text">Instructions run in order, one after another.</p><button id="lesson-more">How is this used in real code?</button></div></div>
+          <button class="tip-card" id="hint-btn"><span>💡</span><p><strong id="hint-title">Hint 1 of 3</strong><span id="hint-text">Hints become more specific each time you ask.</span></p></button>
+        </aside>
+
+        <section class="workspace panel" aria-labelledby="workspace-title">
+          <div class="panel-heading"><div><p class="eyebrow">02 · BUILD</p><h2 id="workspace-title">Your program</h2></div><div class="workspace-actions"><button id="undo-btn" class="text-btn" disabled>Undo</button><button id="clear-btn" class="text-btn">Clear</button></div></div>
+          <div id="program" class="program" aria-label="Program workspace">
+            <div class="fixed-block start"><span class="block-icon">▶</span><span><b>START</b><small>When program runs</small></span></div>
+            <div id="drop-zone" class="drop-zone"><span>＋</span><strong>Drop your first block here</strong><small>Instructions run from top to bottom</small></div>
+            <div id="program-list" class="program-list"></div>
+            <div class="fixed-block end"><span class="block-icon">■</span><span><b>END</b><small>Finish program</small></span></div>
+          </div>
+          <div class="code-preview"><div><span>Equivalent code</span><button id="copy-code" aria-label="Copy code">Copy</button></div><pre id="code-output">start()
+# Add blocks to see your code
+end()</pre></div>
+        </section>
+
+        <section class="game-column">
+          <div class="game-panel panel">
+            <div class="panel-heading"><div><p class="eyebrow">03 · RUN</p><h2>Neon Crossing</h2></div><div class="speed-control"><span>Speed</span><button data-speed="850">0.5×</button><button class="active" data-speed="500">1×</button><button data-speed="250">2×</button></div></div>
+            <div class="camera-toolbar" aria-label="3D stage camera controls"><span>3D VIEW</span><button id="zoom-out" title="Zoom out">−</button><button id="zoom-in" title="Zoom in">＋</button><button id="rotate-left" title="Rotate left">↶</button><button id="rotate-right" title="Rotate right">↷</button><button id="tilt-up" title="Tilt upward">↑</button><button id="tilt-down" title="Tilt downward">↓</button><button id="reset-camera" title="Reset camera">⌂</button></div>
+            <div id="game-board" class="game-board" role="application" aria-label="Interactive 3D puzzle board. Drag to rotate, shift-drag to pan, and scroll to zoom." tabindex="0">
+              <div class="stars"></div><div id="stage-scene" class="stage-scene"><div id="board-tiles"></div><div id="robot" class="robot" style="--x:0;--y:2;--z:18px;--dir:0deg"><div class="antenna"></div><div class="robot-head"><i></i><i></i></div><div class="robot-body">CQ</div></div></div><div class="camera-help">Drag: rotate · Shift + drag: pan · Wheel: zoom</div>
+            </div>
+            <div id="status-panel" class="status-panel" aria-live="polite"><span class="status-icon">◎</span><div><strong>Ready for instructions</strong><p>Build a program, then press Run.</p></div></div>
+          </div>
+          <div class="run-controls">
+            <button id="reset-btn" class="control secondary">↺ <span>Reset</span></button>
+            <button id="step-btn" class="control secondary">↦ <span>Step</span></button>
+            <button id="run-btn" class="control primary"><span class="play-icon">▶</span><span>Run program</span></button>
+            <button id="pause-btn" class="control secondary" disabled>Ⅱ <span>Pause</span></button>
+            <button id="next-stage-btn" class="control next-stage" hidden>Next stage <span>→</span></button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" hidden><div class="modal-card"><button id="close-modal" class="modal-close" aria-label="Stay on this stage">×</button><span class="modal-badge">MISSION COMPLETE</span><div class="trophy">✦</div><h2>Brilliant logic!</h2><p id="completion-message">Your result has been saved. Would you like to open the next stage?</p><div class="stars-earned">★ ★ ★</div><div class="result-grid"><div><b id="result-blocks">0</b><span>blocks</span></div><div><b id="result-attempts">1</b><span>attempts</span></div><div><b id="result-xp">+180</b><span>points earned</span></div></div><button id="replay-btn" class="control primary">Yes, open next stage →</button><button id="stay-btn" class="control modal-secondary">No, stay on this stage</button></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="level-modal" class="modal" hidden><div class="modal-card level-card"><button id="close-levels" class="modal-close">×</button><span class="modal-badge">LEARNING PATH</span><h2>Choose a mission</h2><p>Complete missions to unlock new programming concepts.</p><div id="level-grid" class="level-grid"></div></div></div>
+  <script src="app.js?v=8"></script>
+</body>
+</html>

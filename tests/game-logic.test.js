@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const valid=new Set(['0,2','1,2','2,2','3,2','4,2','4,1','4,0','3,0']),beacons=new Set(['2,2','4,2','4,0']);
+function simulate(program){let x=0,y=2,dir=0;const lights=new Set(),ahead=()=>[[x+1,y],[x,y+1],[x-1,y],[x,y-1]][dir];for(const op of program){if(op==='forward'){const[nx,ny]=ahead();if(!valid.has(`${nx},${ny}`))return{ok:false,reason:'collision'};x=nx;y=ny}else if(op==='left')dir=(dir+3)%4;else if(op==='right')dir=(dir+1)%4;else if(op==='ifwall'){const[nx,ny]=ahead();if(!valid.has(`${nx},${ny}`))dir=(dir+3)%4}else if(op==='activate'&&beacons.has(`${x},${y}`))lights.add(`${x},${y}`)}return{ok:x===3&&y===0&&lights.size===3,lights:lights.size,x,y}}
+test('the twelve-block solution completes the mission',()=>{const r=simulate(['forward','forward','activate','forward','forward','activate','ifwall','forward','forward','activate','left','forward']);assert.equal(r.ok,true);assert.equal(r.lights,3)});
+test('moving into the wall fails safely',()=>{const r=simulate(['forward','forward','forward','forward','forward']);assert.equal(r.ok,false);assert.equal(r.reason,'collision')});
+test('the exit without lights is not a win',()=>assert.equal(simulate(['forward','forward','forward','forward','ifwall','forward','forward','left','forward']).ok,false));
